@@ -49,12 +49,12 @@ function TimerWithControls({
   );
 }
 
-function parseFrame(frame: string | undefined): {
+function parseFrame(frame = '{}'): {
   elapsedMs: number;
   isRunning: boolean;
   text: string;
 } {
-  return JSON.parse(frame ?? '{}');
+  return JSON.parse(frame);
 }
 
 describe('useTimer', () => {

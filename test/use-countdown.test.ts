@@ -37,8 +37,8 @@ function CountdownHarness(
   );
 }
 
-function parseFrame(frame: string | undefined) {
-  return JSON.parse(frame ?? '{}') as {
+function parseFrame(frame = '{}') {
+  return JSON.parse(frame) as {
     remainingMs: number;
     isRunning: boolean;
     isComplete: boolean;

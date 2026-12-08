@@ -5,11 +5,11 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 // asynchronously, which is outside our control. All user-facing state updates
 // in tests are properly wrapped in act() via the advanceTimers helper.
 const originalError = console.error;
-console.error = (...args: unknown[]) => {
-  const message = typeof args[0] === 'string' ? args[0] : '';
+console.error = (...arguments_: unknown[]) => {
+  const message = typeof arguments_[0] === 'string' ? arguments_[0] : '';
   if (message.includes('not wrapped in act')) {
     return;
   }
 
-  originalError.apply(console, args);
+  originalError.apply(console, arguments_);
 };

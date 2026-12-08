@@ -232,8 +232,8 @@ describe('resolveComponentFormat', () => {
   });
 
   it('returns custom function when provided', () => {
-    const fn = (ms: number) => `${ms}`;
-    expect(resolveComponentFormat(fn, true)).toBe(fn);
+    const function_ = (ms: number) => `${ms}`;
+    expect(resolveComponentFormat(function_, true)).toBe(function_);
   });
 });
 
@@ -262,9 +262,9 @@ describe('ceil rounding (countdown remaining time)', () => {
   });
 
   it('passes the raw value to custom format functions', () => {
-    const fn = vi.fn((ms: number) => `${ms}ms`);
-    expect(formatTime(700, fn, undefined, 'ceil').text).toBe('700ms');
-    expect(fn).toHaveBeenCalledWith(700);
+    const function_ = vi.fn((ms: number) => `${ms}ms`);
+    expect(formatTime(700, function_, undefined, 'ceil').text).toBe('700ms');
+    expect(function_).toHaveBeenCalledWith(700);
   });
 
   it('defaults to floor', () => {
