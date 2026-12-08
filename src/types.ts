@@ -64,7 +64,7 @@ export type UseTimerOptions = {
   /**
    Callback fired on every interval tick while running.
    */
-  onTick?: (elapsedMs: number) => void;
+  onTick?: ((elapsedMs: number) => void) | undefined;
   /**
    Format preset or custom format function.
    @default "digital"
@@ -123,11 +123,11 @@ export type UseCountdownOptions = {
   /**
    Callback fired on every interval tick while running.
    */
-  onTick?: (remainingMs: number) => void;
+  onTick?: ((remainingMs: number) => void) | undefined;
   /**
    Callback fired exactly once when the countdown reaches 0.
    */
-  onComplete?: () => void;
+  onComplete?: (() => void) | undefined;
   /**
    Format preset or custom format function.
    @default "digital"
@@ -209,11 +209,11 @@ export type UseStopwatchOptions = {
   /**
    Callback fired on every interval tick while running.
    */
-  onTick?: (elapsedMs: number) => void;
+  onTick?: ((elapsedMs: number) => void) | undefined;
   /**
    Callback fired when a new lap is recorded.
    */
-  onLap?: (lap: Lap) => void;
+  onLap?: ((lap: Lap) => void) | undefined;
   /**
    Format preset or custom format function.
    @default "digital"

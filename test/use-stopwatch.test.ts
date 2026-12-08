@@ -44,14 +44,13 @@ function StopwatchHarness(
   );
 }
 
-type CompactLap = {
-  n: number;
-  d: number;
-  c: number;
-};
-
-function parseFrame(frame: string | undefined) {
-  const raw = JSON.parse(frame ?? '{}') as {
+function parseFrame(frame = '{}') {
+  type CompactLap = {
+    n: number;
+    d: number;
+    c: number;
+  };
+  const raw = JSON.parse(frame) as {
     e: number;
     r: boolean;
     l: CompactLap[];

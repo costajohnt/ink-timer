@@ -56,7 +56,7 @@ export function Timer({
       {prefix !== undefined && (
         <Text dimColor={isDimColor} aria-hidden>{prefix}</Text>
       )}
-      <Text color={color} bold={bold} dimColor={isDimColor} aria-label={ariaLabel}>
+      <Text {...(color !== undefined && {color})} bold={bold} dimColor={isDimColor} aria-label={ariaLabel}>
         {formatted.text}
       </Text>
       {suffix !== undefined && (
